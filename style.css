@@ -1001,7 +1001,6 @@ table.registry {
   margin-top: .25rem;
 }
 
-.d-era { font-size: .78rem !important; padding-top: .3rem; }
 
 .news-body h3 {
   font-size: .99rem;
@@ -1029,11 +1028,6 @@ table.registry {
   color: var(--gold-text);
 }
 
-.tag-history {
-  background: #eceef5;
-  border-color: #d5d9e8;
-  color: var(--navy);
-}
 
 .news-list-full .news-item { padding: 1rem .3rem; }
 
