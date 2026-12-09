@@ -1,5 +1,5 @@
-/* Дипломаты Джедаи — данные и отрисовка новостной ленты и летописи эпохи.
-   Источники: официальная отчётность корпуса и открытый канон.
+/* Дипломаты Джедаи — данные и отрисовка новостной ленты.
+   Источники: официальная отчётность корпуса.
    Вымышленные события сюда намеренно не вносятся. */
 
 (function () {
@@ -129,22 +129,6 @@
     }
   ];
 
-  // Летопись эпохи (открытый канон, для справки)
-  var CHRONICLE = [
-    {
-      date: '21 ДБЯ',
-      tag: 'История',
-      title: 'Мирная инициатива',
-      text: 'Сенатор Конфедерации Мина Бонтери и сенатор Республики Падме Амидала добились согласия на переговоры о мире между Галактической Республикой и Конфедерацией независимых систем. Инициатива сорвана после теракта на Корусанте и гибели Бонтери; переговоры так и не состоялись.'
-    },
-    {
-      date: '21 ДБЯ',
-      tag: 'История',
-      title: 'Конференция на Мандалоре',
-      text: 'На нейтральной планете Мандалор под председательством герцогини Сатин Крайз состоялась конференция делегаций Республики (Амидала, Органа, Мотма) и Конфедерации (Лавис, Во Этелл, Амита Фонти). Переговоры по признанию легитимности КНС зашли в тупик и были прерваны.'
-    }
-  ];
-
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -168,19 +152,6 @@
     );
   }
 
-  function chronicleHtml(c) {
-    return (
-      '<li class="news-item chronicle-item">' +
-        '<div class="news-date" aria-hidden="true"><span class="d d-era">' + esc(c.date) + '</span></div>' +
-        '<div class="news-body">' +
-          '<span class="tag tag-history">' + esc(c.tag) + '</span>' +
-          '<h3>' + esc(c.title) + '</h3>' +
-          '<p>' + esc(c.text) + '</p>' +
-        '</div>' +
-      '</li>'
-    );
-  }
-
   var sorted = NEWS.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
 
   // Блок «Обновлено» в подвале
@@ -197,7 +168,7 @@
     homeList.innerHTML = sorted.slice(0, 5).map(itemHtml).join('');
   }
 
-  // Страница «Новости»: фильтры, поиск, летопись
+  // Страница «Новости»: фильтры и поиск
   var listEl = document.getElementById('news-list');
   if (listEl) {
     var chips = document.querySelectorAll('.chip[data-tag]');
@@ -238,8 +209,5 @@
     }
 
     render();
-
-    var chronList = document.getElementById('chronicle-list');
-    if (chronList) chronList.innerHTML = CHRONICLE.map(chronicleHtml).join('');
   }
 })();
