@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Реестр дипломатов — Дипломаты Джедаи</title>
+<meta name="description" content="Официальный реестр Дипломатического корпуса Республики: состав, ранги, даты зачисления и статус — данные подгружаются из официальной таблицы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topline" aria-hidden="true">
+  <div class="container topline-inner">
+    <span>Дипломатический корпус Республики</span>
+    <span>Официальный портал</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Дипломаты Джедаи — на главную">
+    <svg class="seal" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#e8e2c8" stroke-width="2.4"/>
+      <circle cx="24" cy="24" r="15.5" fill="none" stroke="#b08d2b" stroke-width="1.3"/>
+      <path d="M24 10.5 L26.15 21.85 L37.5 24 L26.15 26.15 L24 37.5 L21.85 26.15 L10.5 24 L21.85 21.85 Z" fill="#b08d2b"/>
+    </svg>
+    <span class="wordmark">
+      <span class="wordmark-title">Дипломаты Джедаи</span>
+      <span class="wordmark-sub">Галактическая Республика</span>
+    </span>
+  </a>
+
+  <nav class="nav" id="mobile-menu" aria-label="Основная навигация">
+    <a href="index.html">Главная</a>
+    <a href="korpus.html">Корпус</a>
+    <a href="reestr.html" aria-current="page">Реестр</a>
+    <a href="dokumenty.html">Документы</a>
+    <a href="news.html">Новости</a>
+  </nav>
+
+  <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </svg>
+  </button>
+</header>
+
+<main class="page">
+  <div class="container">
+
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a><span aria-hidden="true">›</span><span aria-current="page">Реестр</span>
+    </nav>
+
+    <p class="eyebrow">Официальный реестр · Галактическая Республика</p>
+    <h1 class="page-title">Реестр <span class="accent">дипломатов</span></h1>
+    <p class="lede">Состав Дипломатического корпуса Республики. Данные подгружаются напрямую из официальной таблицы корпуса и отображаются без копирования — правки в таблице видны здесь сразу.</p>
+
+    <div class="registry-toolbar">
+      <p class="registry-note" id="registry-status" role="status">Загружаем официальный реестр…</p>
+      <button type="button" class="refresh-btn" id="registry-refresh">Обновить данные</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="registry" id="registry-table" hidden>
+        <caption>Реестр Дипломатического корпуса Галактической Республики (официальная таблица)</caption>
+        <thead>
+          <tr>
+            <th scope="col">№</th>
+            <th scope="col">Дипломат</th>
+            <th scope="col">Ранг</th>
+            <th scope="col">Должность</th>
+            <th scope="col">Зачислен</th>
+            <th scope="col">Статус</th>
+          </tr>
+        </thead>
+        <tbody id="registry-body"></tbody>
+      </table>
+
+      <div class="skeleton" id="registry-skeleton" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <div class="registry-fallback" id="registry-fallback" hidden>
+        <p><strong>Не удалось загрузить таблицу.</strong> Возможно, Google временно ограничил доступ или нет интернета. Вот встроенная версия таблицы:</p>
+        <iframe src="https://docs.google.com/spreadsheets/d/1hbJTbimy4dDpSPXBqUUpP_0-EzgLVhvYc5M1h-9zhYE/htmlembed" title="Реестр дипломатов — встроенная таблица Google" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="btn btn-navy" href="https://docs.google.com/spreadsheets/d/1hbJTbimy4dDpSPXBqUUpP_0-EzgLVhvYc5M1h-9zhYE/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Открыть таблицу в Google Sheets</a>
+      </div>
+    </div>
+
+    <noscript>
+      <p class="block-note">Для отображения реестра нужен JavaScript. Либо откройте <a href="https://docs.google.com/spreadsheets/d/1hbJTbimy4dDpSPXBqUUpP_0-EzgLVhvYc5M1h-9zhYE/edit?usp=sharing" target="_blank" rel="noopener noreferrer">официальную таблицу</a> напрямую.</p>
+    </noscript>
+
+    <div class="legend" aria-label="Расшифровка рангов">
+      <span><strong>DIP | AT</strong> — Атташе (стажёр)</span>
+      <span><strong>DIP | C</strong> — Советник</span>
+      <span><strong>DIP | TC</strong> — Советник 1-го класса</span>
+      <span><strong>DIP | PS</strong> — Посол Республики</span>
+      <span><strong>DIP | HPC</strong> — Чрезвычайный и полномочный посол</span>
+    </div>
+
+    <div class="notice">
+      <p><strong>Как читать реестр.</strong> Дата — день зачисления в корпус. Карточки дипломатов хранятся у руководства корпуса и на сайте не публикуются. Расхождения трактуются в пользу официальной таблицы.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#e8e2c8" stroke-width="2.4" opacity=".9"/>
+        <path d="M24 10.5 L26.15 21.85 L37.5 24 L26.15 26.15 L24 37.5 L21.85 26.15 L10.5 24 L21.85 21.85 Z" fill="#b08d2b"/>
+      </svg>
+      <span>
+        <span class="footer-title">Дипломаты Джедаи</span>
+        <span class="footer-sub">Дипломатический корпус Республики</span>
+      </span>
+    </div>
+
+    <nav class="footer-nav" aria-label="Разделы сайта">
+      <a href="index.html">Главная</a>
+      <a href="korpus.html">Корпус</a>
+      <a href="reestr.html" aria-current="page">Реестр</a>
+      <a href="dokumenty.html">Документы</a>
+    <a href="news.html">Новости</a>
+    </nav>
+
+    <p class="footer-note">Материалы и документы — собственность проекта Rise&nbsp;of&nbsp;the&nbsp;Republic.<br>Сайт ведёт на официальные документы, а не хранит их копии.</p>
+  </div>
+  <div class="footer-bar">
+    <div class="container">© Дипломатический корпус Республики · Официальный сайт</div>
+  </div>
+</footer>
+
+<script>
+  // Мобильное меню
+  (function () {
+    var header = document.querySelector('.site-header');
+    var burger = document.querySelector('.burger');
+    if (!header || !burger) return;
+    burger.addEventListener('click', function () {
+      var open = header.classList.toggle('nav-open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+  })();
+</script>
+
+<script>
+  // Живой реестр: подгружаем официальную таблицу Google Sheets (JSONP, без копирования)
+  (function () {
+    var SHEET = 'https://docs.google.com/spreadsheets/d/1hbJTbimy4dDpSPXBqUUpP_0-EzgLVhvYc5M1h-9zhYE/gviz/tq?tqx=out:json&headers=2';
+    var statusEl = document.getElementById('registry-status');
+    var refreshBtn = document.getElementById('registry-refresh');
+    var skeleton = document.getElementById('registry-skeleton');
+    var table = document.getElementById('registry-table');
+    var body = document.getElementById('registry-body');
+    var fallback = document.getElementById('registry-fallback');
+    var timer = null;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (ch) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+      });
+    }
+
+    function cellText(c) {
+      if (!c) return '';
+      if (c.f != null) return String(c.f);
+      if (c.v == null) return '';
+      return String(c.v);
+    }
+
+    function setStatus(t) { if (statusEl) statusEl.textContent = t; }
+
+    function showFallback() {
+      clearTimeout(timer);
+      skeleton.hidden = true;
+      table.hidden = true;
+      fallback.hidden = false;
+      setStatus('Таблица недоступна на этой странице — используйте встроенную версию или ссылку ниже.');
+    }
+
+    window.google = window.google || {};
+    window.google.visualization = window.google.visualization || {};
+    window.google.visualization.Query = window.google.visualization.Query || {};
+    window.google.visualization.Query.setResponse = function (resp) {
+      clearTimeout(timer);
+      try {
+        var rows = (resp && resp.table && resp.table.rows) || [];
+        body.innerHTML = '';
+        var count = 0;
+        rows.forEach(function (row) {
+          var c = row.c || [];
+          var num = c[0] && typeof c[0].v === 'number' ? c[0].v : null;
+          if (num == null) return; // отбрасываем пустые строки и строки легенды
+          var name = cellText(c[1]).trim();
+          var rank = cellText(c[2]).trim();
+          var post = cellText(c[3]).trim();
+          var date = cellText(c[4]).trim();
+          var status = cellText(c[6]).trim() || 'В строю';
+          if (!name) return;
+          var tagClass = rank.indexOf('HPC') !== -1 ? 'tag tag-top' : 'tag';
+          var tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td>' + esc(num) + '</td>' +
+            '<td>' + esc(name) + '</td>' +
+            '<td><span class="' + tagClass + '">' + esc(rank) + '</span></td>' +
+            '<td>' + esc(post) + '</td>' +
+            '<td>' + esc(date) + '</td>' +
+            '<td><span class="status">' + esc(status) + '</span></td>';
+          body.appendChild(tr);
+          count++;
+        });
+        if (!count) throw new Error('Пустой реестр');
+        skeleton.hidden = true;
+        fallback.hidden = true;
+        table.hidden = false;
+        setStatus('Загружено из официальной таблицы · дипломатов в строю: ' + count);
+      } catch (e) {
+        showFallback();
+      }
+    };
+
+    function load() {
+      skeleton.hidden = false;
+      table.hidden = true;
+      fallback.hidden = true;
+      setStatus('Загружаем официальный реестр…');
+      var old = document.getElementById('registry-jsonp');
+      if (old) old.parentNode.removeChild(old);
+      var s = document.createElement('script');
+      s.id = 'registry-jsonp';
+      s.src = SHEET + '&_=' + Date.now();
+      s.onerror = showFallback;
+      document.body.appendChild(s);
+      clearTimeout(timer);
+      timer = setTimeout(showFallback, 9000);
+    }
+
+    if (refreshBtn) refreshBtn.addEventListener('click', load);
+    load();
+  })();
+</script>
+
+</body>
+</html>
