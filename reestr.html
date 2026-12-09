@@ -151,7 +151,7 @@
 <script>
   // Живой реестр: подгружаем официальную таблицу Google Sheets (JSONP, без копирования)
   (function () {
-    var SHEET = 'https://docs.google.com/spreadsheets/d/1hbJTbimy4dDpSPXBqUUpP_0-EzgLVhvYc5M1h-9zhYE/gviz/tq?tqx=out:json&headers=2';
+    var BASE = 'https://docs.google.com/spreadsheets/d/1hbJTbimy4dDpSPXBqUUpP_0-EzgLVhvYc5M1h-9zhYE/gviz/tq?tqx=out:json';
     var statusEl = document.getElementById('registry-status');
     var refreshBtn = document.getElementById('registry-refresh');
     var skeleton = document.getElementById('registry-skeleton');
@@ -159,6 +159,7 @@
     var body = document.getElementById('registry-body');
     var fallback = document.getElementById('registry-fallback');
     var timer = null;
+    var triedNoHeaders = false;
 
     function esc(s) {
       return String(s).replace(/[&<>"']/g, function (ch) {
@@ -175,12 +176,12 @@
 
     function setStatus(t) { if (statusEl) statusEl.textContent = t; }
 
-    function showFallback() {
+    function showFallback(reason) {
       clearTimeout(timer);
       skeleton.hidden = true;
       table.hidden = true;
       fallback.hidden = false;
-      setStatus('Таблица недоступна на этой странице — используйте встроенную версию или ссылку ниже.');
+      setStatus('Таблица не загрузилась' + (reason ? ' (' + reason + ')' : '') + '. Ниже — встроенная версия таблицы.');
     }
 
     window.google = window.google || {};
@@ -189,6 +190,10 @@
     window.google.visualization.Query.setResponse = function (resp) {
       clearTimeout(timer);
       try {
+        if (resp && resp.status === 'error') {
+          var detail = resp.errors && resp.errors[0] && (resp.errors[0].detailed_message || resp.errors[0].message);
+          throw new Error('ответ Google: ' + (detail || 'ошибка'));
+        }
         var rows = (resp && resp.table && resp.table.rows) || [];
         body.innerHTML = '';
         var count = 0;
@@ -214,17 +219,25 @@
           body.appendChild(tr);
           count++;
         });
-        if (!count) throw new Error('Пустой реестр');
+        if (!count) throw new Error('ответ получен, но строк не распознано');
         skeleton.hidden = true;
         fallback.hidden = true;
         table.hidden = false;
         setStatus('Загружено из официальной таблицы · дипломатов в строю: ' + count);
       } catch (e) {
-        showFallback();
+        console.warn('registry: ', e && e.message ? e.message : e);
+        if (e && e.respBody) console.warn(e.respBody);
+        if (!triedNoHeaders) {
+          triedNoHeaders = true;
+          console.warn('registry: пробую повтор без параметра headers');
+          inject(false);
+          return;
+        }
+        showFallback(e && e.message ? e.message : 'ошибка разбора');
       }
     };
 
-    function load() {
+    function inject(withHeaders) {
       skeleton.hidden = false;
       table.hidden = true;
       fallback.hidden = true;
@@ -233,11 +246,16 @@
       if (old) old.parentNode.removeChild(old);
       var s = document.createElement('script');
       s.id = 'registry-jsonp';
-      s.src = SHEET + '&_=' + Date.now();
-      s.onerror = showFallback;
+      s.src = BASE + (withHeaders ? '&headers=2' : '') + '&_=' + Date.now();
+      s.onerror = function () { showFallback('сетевая ошибка'); };
       document.body.appendChild(s);
       clearTimeout(timer);
-      timer = setTimeout(showFallback, 9000);
+      timer = setTimeout(function () { showFallback('ответ не получен за 9 секунд'); }, 9000);
+    }
+
+    function load() {
+      triedNoHeaders = false;
+      inject(true);
     }
 
     if (refreshBtn) refreshBtn.addEventListener('click', load);
