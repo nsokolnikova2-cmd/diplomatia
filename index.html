@@ -4,13 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Дипломаты Джедаи — Главная</title>
-<meta name="description" content="Дипломатический корпус Республики: миссия, иерархия, реестр дипломатов и официальные документы.">
+<meta name="description" content="Официальный портал Дипломатического корпуса Республики: миссия, иерархия, реестр дипломатов, официальные документы и новостная лента.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<div class="topline" aria-hidden="true">
+  <div class="container topline-inner">
+    <span>Дипломатический корпус Республики</span>
+    <span>Официальный портал</span>
+  </div>
+</div>
 
 <header class="site-header">
   <a class="logo" href="index.html" aria-label="Дипломаты Джедаи — на главную">
@@ -30,6 +37,7 @@
     <a href="korpus.html">Корпус</a>
     <a href="reestr.html">Реестр</a>
     <a href="dokumenty.html">Документы</a>
+    <a href="news.html">Новости</a>
   </nav>
 
   <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu">
@@ -40,7 +48,7 @@
 </header>
 
 <main>
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero hero-compact" aria-labelledby="hero-title">
     <div class="hero-inner">
       <p class="hero-eyebrow">Дипломатический корпус Республики</p>
 
@@ -52,55 +60,52 @@
         <span class="ornament-line"></span>
       </div>
 
-      <ul class="cards">
-        <li>
-          <a class="card" href="korpus.html">
-            <span class="card-num" aria-hidden="true">01</span>
-            <span class="icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="8.5" r="5.5"/>
-                <path d="M8.5 13.2 6 21l6-3 6 3-2.5-7.8"/>
-              </svg>
-            </span>
-            <h2>Корпус</h2>
-            <p>Консулы-дипломаты: миссия, ранги, полномочия и обязанности спецгруппы.</p>
-            <span class="card-more">Смотреть <span aria-hidden="true">→</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="reestr.html">
-            <span class="card-num" aria-hidden="true">02</span>
-            <span class="icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/>
-                <circle cx="9.5" cy="7.5" r="4"/>
-                <path d="M21 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M15.5 3.6a4 4 0 0 1 0 7.8"/>
-              </svg>
-            </span>
-            <h2>Реестр</h2>
-            <p>Официальный список дипломатов корпуса: ранги, даты зачисления, статус.</p>
-            <span class="card-more">Смотреть <span aria-hidden="true">→</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="dokumenty.html">
-            <span class="card-num" aria-hidden="true">03</span>
-            <span class="icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2z"/>
-                <path d="M5 20a2 2 0 0 1 2-2h12"/>
-                <path d="M9 7h6M9 11h6"/>
-              </svg>
-            </span>
-            <h2>Документы</h2>
-            <p>Устав, памятка для вылета, формуляр отчёта и официальные регистрационные документы.</p>
-            <span class="card-more">Смотреть <span aria-hidden="true">→</span></span>
-          </a>
-        </li>
-      </ul>
+      <div class="banner-actions">
+        <a class="btn btn-gold" href="korpus.html">О корпусе</a>
+        <a class="btn btn-outline-light" href="reestr.html">Реестр дипломатов</a>
+      </div>
     </div>
   </section>
+
+  <div class="container home-grid">
+    <section class="panel news-panel" aria-labelledby="news-panel-title">
+      <div class="panel-head">
+        <h2 id="news-panel-title" class="panel-title">Новостная лента</h2>
+        <a class="panel-more" href="news.html">Все новости <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="news-list" id="home-news"></ul>
+      <noscript>
+        <p class="block-note">Лента требует JavaScript. Откройте <a href="news.html">раздел «Новости»</a>.</p>
+      </noscript>
+    </section>
+
+    <aside class="side">
+      <section class="panel" aria-labelledby="side-sections">
+        <h2 id="side-sections" class="panel-title">Разделы</h2>
+        <ul class="side-links">
+          <li><a href="korpus.html"><span>Корпус: миссия и иерархия</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="reestr.html"><span>Реестр дипломатов</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="dokumenty.html"><span>Официальные документы</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="news.html"><span>Новости и летопись</span><span aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="side-era">
+        <h2 id="side-era" class="panel-title">Справка эпохи</h2>
+        <ul class="era-list">
+          <li><span class="era-year">21 ДБЯ</span>Мирная инициатива Бонтери и Амидалы: парламенты обеих сторон одобрили переговоры о мире.</li>
+          <li><span class="era-year">21 ДБЯ</span>Конференция на Мандалоре: делегации Республики и Конфедерации не признали легитимность друг друга.</li>
+        </ul>
+        <a class="panel-more" href="news.html">Летопись эпохи <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="panel panel-callout" aria-labelledby="side-table">
+        <h2 id="side-table" class="panel-title">Официальный реестр</h2>
+        <p>Единственным источником данных о составе корпуса является официальная таблица. На портале она отображается без копирования.</p>
+        <a class="btn btn-navy" href="reestr.html">Открыть реестр</a>
+      </section>
+    </aside>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -121,12 +126,13 @@
       <a href="korpus.html">Корпус</a>
       <a href="reestr.html">Реестр</a>
       <a href="dokumenty.html">Документы</a>
+      <a href="news.html">Новости</a>
     </nav>
 
     <p class="footer-note">Материалы и документы — собственность проекта Rise&nbsp;of&nbsp;the&nbsp;Republic.<br>Сайт ведёт на официальные документы, а не хранит их копии.</p>
   </div>
   <div class="footer-bar">
-    <div class="container">© Дипломатический корпус Республики · Официальный сайт</div>
+    <div class="container">© Дипломатический корпус Республики · Официальный портал · <span id="foot-updated"></span></div>
   </div>
 </footer>
 
@@ -142,6 +148,7 @@
     });
   })();
 </script>
+<script src="news.js" defer></script>
 
 </body>
 </html>

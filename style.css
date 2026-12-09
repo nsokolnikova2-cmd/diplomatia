@@ -826,3 +826,303 @@ table.registry {
   .page { padding: 0; }
   body { background: #fff; }
 }
+
+/* ---------- Верхняя полоска «официальный портал» ---------- */
+
+.topline {
+  background: #080e1d;
+  border-bottom: 1px solid rgba(227, 200, 120, .25);
+  color: #c9b86a;
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.topline-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .42rem 0;
+}
+
+/* ---------- Компактный баннер главной ---------- */
+
+.hero-compact {
+  min-height: auto;
+  min-height: auto;
+  padding: clamp(2.5rem, 7vh, 4.5rem) 0 clamp(2rem, 5vh, 3.2rem);
+}
+
+.hero-compact .hero-title {
+  font-size: clamp(2.5rem, 6.6vw, 4.3rem);
+}
+
+.banner-actions {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin-top: 1.7rem;
+}
+
+.btn-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #241a05;
+  font-weight: 700;
+}
+
+.btn-gold:hover { background: #c9a63a; border-color: #c9a63a; transform: translateY(-1px); }
+
+.btn-outline-light {
+  background: transparent;
+  border-color: rgba(243, 239, 226, .5);
+  color: var(--ivory);
+}
+
+.btn-outline-light:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
+
+/* ---------- Домашняя сетка ---------- */
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 1.62fr 1fr;
+  gap: 1.5rem;
+  padding: 1.8rem 0 4rem;
+  align-items: start;
+}
+
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.3rem 1.3rem;
+  box-shadow: 0 1px 2px rgba(26, 41, 64, .06);
+}
+
+.side { display: grid; gap: 1.25rem; }
+
+.panel-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: .55rem;
+  margin-bottom: .35rem;
+}
+
+.panel-head .panel-title,
+.side .panel-title {
+  padding-bottom: .55rem;
+  border-bottom: 2px solid var(--gold);
+  margin-bottom: .8rem;
+}
+
+.panel-head .panel-title {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.panel-more {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  white-space: nowrap;
+}
+
+.panel-more:hover { color: var(--navy); }
+
+.side-links { list-style: none; }
+
+.side-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .72rem .2rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--navy);
+  transition: padding-left .18s ease, color .18s ease;
+}
+
+.side-links li:last-child a { border-bottom: none; }
+.side-links a:hover { color: var(--gold-text); padding-left: .55rem; }
+
+.era-list { list-style: none; }
+
+.era-list li {
+  font-size: .86rem;
+  color: var(--muted);
+  padding: .5rem 0 .5rem;
+  border-bottom: 1px dashed var(--line);
+}
+
+.era-list li:last-child { border-bottom: none; }
+
+.era-year {
+  display: block;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  margin-bottom: .15rem;
+}
+
+.panel-callout p { font-size: .88rem; color: var(--muted); margin-bottom: .8rem; }
+
+/* ---------- Новостная лента ---------- */
+
+.news-list { list-style: none; }
+
+.news-item {
+  display: grid;
+  grid-template-columns: 66px 1fr;
+  gap: 1rem;
+  padding: .85rem .3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.news-item:last-child { border-bottom: none; }
+.news-item:hover { background: #fbfaf5; }
+
+.news-date {
+  text-align: center;
+  border-right: 1px solid var(--line-strong);
+  padding-right: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.news-date .d {
+  display: block;
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.1;
+}
+
+.news-date .m {
+  display: block;
+  font-size: .64rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: lowercase;
+  color: var(--muted);
+  margin-top: .25rem;
+}
+
+.d-era { font-size: .78rem !important; padding-top: .3rem; }
+
+.news-body h3 {
+  font-size: .99rem;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: .35rem 0 .3rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+}
+
+.news-body p { font-size: .85rem; color: var(--muted); }
+
+.news-source {
+  display: inline-block;
+  margin-top: .4rem;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--navy);
+  border-bottom: 1px solid var(--gold);
+}
+
+.tag-soft {
+  background: #f2efe3;
+  border-color: #e0dcc8;
+  color: var(--gold-text);
+}
+
+.tag-history {
+  background: #eceef5;
+  border-color: #d5d9e8;
+  color: var(--navy);
+}
+
+.news-list-full .news-item { padding: 1rem .3rem; }
+
+.news-search {
+  width: 100%;
+  max-width: 460px;
+  font: inherit;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: #fff;
+  margin: 1.1rem 0 .2rem;
+}
+
+.news-search:focus {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+  border-color: var(--navy);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .9rem 0 1.3rem;
+}
+
+.chip {
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: .4rem .85rem;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.chip:hover { border-color: var(--navy); }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Адаптив новых блоков ---------- */
+
+@media (max-width: 1000px) {
+  .home-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .topline-inner { justify-content: center; }
+  .topline-inner span:last-child { display: none; }
+}
+
+@media (max-width: 640px) {
+  .news-item { grid-template-columns: 52px 1fr; gap: .7rem; }
+  .news-date .d { font-size: 1.05rem; }
+}
