@@ -7,7 +7,7 @@
 <meta name="description" content="Дипломатический корпус Республики: миссия, иерархия, реестр дипломатов и официальные документы.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
 <header class="site-header">
   <a class="logo" href="index.html" aria-label="Дипломаты Джедаи — на главную">
     <svg class="seal" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="21" fill="none" stroke="#1c2f52" stroke-width="2.4"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#e8e2c8" stroke-width="2.4"/>
       <circle cx="24" cy="24" r="15.5" fill="none" stroke="#b08d2b" stroke-width="1.3"/>
       <path d="M24 10.5 L26.15 21.85 L37.5 24 L26.15 26.15 L24 37.5 L21.85 26.15 L10.5 24 L21.85 21.85 Z" fill="#b08d2b"/>
     </svg>
@@ -42,24 +42,14 @@
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-inner">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1 id="hero-title">Дипломаты <span class="accent">Джедаи</span></h1>
-          <div class="ornament" aria-hidden="true">
-            <span class="ornament-line"></span>
-            <span class="ornament-diamond"></span>
-            <span class="ornament-line"></span>
-          </div>
-        </div>
+      <p class="hero-eyebrow">Дипломатический корпус Республики</p>
 
-        <figure class="hero-art">
-          <div class="arch-frame">
-            <div class="arch-inner">
-              <img src="images/hero-terrace.jpg" alt="Вечерний вид с террасы сената: столица Республики и кольчатая планета на горизонте" width="769" height="1024">
-            </div>
-          </div>
-          <figcaption>Столица Республики · вечерний сеанс</figcaption>
-        </figure>
+      <h1 class="hero-title" id="hero-title">Дипломаты <span class="accent">Джедаи</span></h1>
+
+      <div class="ornament" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span class="ornament-diamond"></span>
+        <span class="ornament-line"></span>
       </div>
 
       <ul class="cards">
@@ -127,13 +117,13 @@
     </div>
 
     <nav class="footer-nav" aria-label="Разделы сайта">
-      <a href="index.html">Главная</a>
+      <a href="index.html" aria-current="page">Главная</a>
       <a href="korpus.html">Корпус</a>
       <a href="reestr.html">Реестр</a>
       <a href="dokumenty.html">Документы</a>
     </nav>
 
-    <p class="footer-note">Материалы — собственность проекта Rise&nbsp;of&nbsp;the&nbsp;Republic.<br>Сайт ведёт на официальные документы, а не хранит их копии.</p>
+    <p class="footer-note">Материалы и документы — собственность проекта Rise&nbsp;of&nbsp;the&nbsp;Republic.<br>Сайт ведёт на официальные документы, а не хранит их копии.</p>
   </div>
   <div class="footer-bar">
     <div class="container">© Дипломатический корпус Республики · Официальный сайт</div>
@@ -141,7 +131,6 @@
 </footer>
 
 <script>
-
   // Мобильное меню
   (function () {
     var header = document.querySelector('.site-header');
