@@ -959,27 +959,6 @@ table.registry {
 .side-links li:last-child a { border-bottom: none; }
 .side-links a:hover { color: var(--gold-text); padding-left: .55rem; }
 
-.era-list { list-style: none; }
-
-.era-list li {
-  font-size: .86rem;
-  color: var(--muted);
-  padding: .5rem 0 .5rem;
-  border-bottom: 1px dashed var(--line);
-}
-
-.era-list li:last-child { border-bottom: none; }
-
-.era-year {
-  display: block;
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--gold-text);
-  margin-bottom: .15rem;
-}
-
 .panel-callout p { font-size: .88rem; color: var(--muted); margin-bottom: .8rem; }
 
 /* ---------- Новостная лента ---------- */
