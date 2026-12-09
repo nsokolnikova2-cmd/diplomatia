@@ -455,6 +455,20 @@ h1.hero-title .accent {
   font-weight: 700;
 }
 
+.card-link {
+  display: inline-block;
+  margin-top: .8rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-underline-position: under;
+  text-decoration-thickness: 1px;
+}
+
+.card-link:hover { color: var(--gold-text); }
+
 .format-chip {
   font-family: ui-monospace, 'SF Mono', Consolas, monospace;
   font-size: .88rem;
