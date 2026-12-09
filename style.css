@@ -318,9 +318,6 @@ h1.hero-title .accent {
 .btn-navy { background: var(--navy); color: #f5f3ea; border-color: var(--navy); }
 .btn-navy:hover { background: #16233c; border-color: #16233c; }
 
-.btn-ghost-light { background: transparent; border-color: var(--line-strong); color: var(--navy); }
-.btn-ghost-light:hover { background: #fff; border-color: var(--navy); }
-
 /* ---------- Внутренние страницы (светлые) ---------- */
 
 .container { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
