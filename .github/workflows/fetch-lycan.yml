@@ -1,8 +1,5 @@
 name: Fetch LYCAN media from Drive
 on:
-  push:
-    paths:
-      - '.github/workflows/fetch-lycan.yml'
   workflow_dispatch:
 
 permissions:
@@ -17,58 +14,32 @@ jobs:
           ref: ${{ github.ref_name }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install tools
+      - name: Install ffmpeg
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg file >/dev/null
-          echo "tools ready"
+          sudo apt-get install -y -qq ffmpeg >/dev/null
 
-      - name: Download from Google Drive
+      - name: Download trailer
         run: |
           set -euxo pipefail
-          FILE_ID=1kS0DoV2QeTsHDhP16SB7MFQkgH1DA7l5
-          mkdir -p _incoming
-          # usercontent endpoint handles large files; follow redirects
-          curl -L --fail --retry 3 -o _incoming/src.bin \
-            "https://drive.usercontent.google.com/download?id=${FILE_ID}&export=download&confirm=t" \
-            || curl -L --fail --retry 3 -o _incoming/src.bin \
-            "https://drive.google.com/uc?export=download&id=${FILE_ID}&confirm=t"
-          ls -la _incoming
-          file _incoming/src.bin
+          mkdir -p _frames
+          curl -L --fail --retry 3 -o /tmp/src.mp4 \
+            "https://drive.usercontent.google.com/download?id=1kS0DoV2QeTsHDhP16SB7MFQkgH1DA7l5&export=download&confirm=t"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/src.mp4
 
-      - name: Probe and extract
+      - name: Extract dense frames (45-70s)
         run: |
           set -euxo pipefail
-          cd _incoming
-          file src.bin | tee probe.txt
-          if ffprobe -v error -show_entries format=format_name,duration,size:stream=codec_type,codec_name,width,height -of default=noprint_wrappers=1 src.bin > ffprobe.txt 2>&1; then
-            echo "== it is media =="
-            cat ffprobe.txt
-            DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 src.bin | cut -d. -f1)
-            echo "duration=$DUR"
-            # grab frames spread across the clip
-            for pct in 5 15 30 45 60 75 90; do
-              T=$(( DUR * pct / 100 ))
-              ffmpeg -nostdin -v error -ss "$T" -i src.bin -frames:v 1 -q:v 2 "frame_${pct}.jpg" || true
-            done
-            ls -la *.jpg || true
-          else
-            echo "== not media, treat as image =="
-            ffmpeg -nostdin -v error -i src.bin -frames:v 1 -q:v 2 "frame_full.jpg" || cp src.bin frame_full.jpg
-          fi
-          du -sh .
+          # every 0.5s between 45s and 70s
+          ffmpeg -nostdin -v error -ss 45 -to 70 -i /tmp/src.mp4 -vf fps=2 -q:v 1 _frames/f_%03d.jpg
+          ls _frames | wc -l
+          du -sh _frames
 
-      - name: Keep repo small
-        run: |
-          cd _incoming
-          rm -f src.bin || true
-          ls -la
-
-      - name: Commit results
+      - name: Commit frames
         run: |
           set -euxo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f _incoming
-          git commit -m "chore: fetched LYCAN media (frames) [skip ci]" || echo "nothing to commit"
+          git add -f _frames
+          git commit -m "chore: dense frames 45-70s [skip ci]" || echo "nothing"
           git push origin HEAD:${{ github.ref_name }}
