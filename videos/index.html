@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>LYCAN — RC-коммандос (без титров)</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #06080c;
+    color: #e8ecf2; font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 32px 20px; gap: 22px;
+  }
+  h1 { margin: 0; font-size: 20px; letter-spacing: .14em; text-transform: uppercase;
+       color: #7fe3ea; font-weight: 600; }
+  .sub { margin: -12px 0 0; font-size: 13px; color: #7c8794; letter-spacing: .05em; }
+  .wrap { width: min(1100px, 100%); border-radius: 14px; overflow: hidden;
+          box-shadow: 0 24px 70px rgba(0,0,0,.75), 0 0 0 1px rgba(127,227,234,.18); }
+  video { display: block; width: 100%; height: auto; background: #000; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  a.btn { display: inline-block; padding: 10px 16px; border-radius: 9px; font-size: 13px;
+          text-decoration: none; color: #c9f4f8; background: rgba(127,227,234,.08);
+          border: 1px solid rgba(127,227,234,.30); transition: .18s; }
+  a.btn:hover { background: rgba(127,227,234,.18); color: #fff; }
+</style>
+</head>
+<body>
+  <h1>Republic Commando · LYCAN</h1>
+  <p class="sub">исходные титры, заставки и логотипы вырезаны · 0:48 · 1280×720</p>
+
+  <div class="wrap">
+    <video controls autoplay muted loop playsinline preload="metadata"
+           poster="lycan-poster.jpg">
+      <source src="lycan-rc-clean-no-titles.mp4" type="video/mp4">
+      Ваш браузер не поддерживает видео.
+    </video>
+  </div>
+
+  <div class="row">
+    <a class="btn" href="lycan-rc-clean-no-titles.mp4" download>Скачать полный (0:48)</a>
+    <a class="btn" href="lycan-rc-part1-commandos.mp4" download>Часть 1 — отряд (0:05)</a>
+    <a class="btn" href="lycan-rc-part2-action.mp4" download>Часть 2 — боевая (0:43)</a>
+  </div>
+</body>
+</html>
